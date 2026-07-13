@@ -1,16 +1,13 @@
-import {useState} from "react";
 
-
-export function Square() {
+type Props = {
+    setColorClass: React.Dispatch<React.SetStateAction<string>>;
+};
+export function Square({setColorClass}:Props) {
 
     const colors = ["red", "blue", "green", "yellow"];
 
-    const [colorClass, setColorClass] = useState("");
     return (
         <div className="canva">
-            <div className={`filling-canva ${colorClass}`}>
-
-            </div>
             <div className="square-container">
                 {colors.map((color) => (
                     <button

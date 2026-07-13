@@ -2,11 +2,13 @@ import { useState } from 'react'
 import {Square} from "./components/Square.tsx";
 
 function App() {
-  const [count, setCount] = useState(0)
+    const [colorClass, setColorClass] = useState("");
 
   return (
     <>
-      <Square/>
+        <div className={`filling-canva ${colorClass}`}>
+        </div>
+      <Square setColorClass={setColorClass}/>
     </>
   )
 }
