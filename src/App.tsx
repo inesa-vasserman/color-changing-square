@@ -1,16 +1,30 @@
-import { useState } from 'react'
-import {Square} from "./components/Square.tsx";
+import Square from "./components/Square.tsx";
+import {Component} from 'react';
 
-function App() {
-    const [colorClass, setColorClass] = useState("");
 
-  return (
-    <>
-        <div className={`filling-canva ${colorClass}`}>
-        </div>
-      <Square setColorClass={setColorClass}/>
-    </>
-  )
+type State = {
+    colorClass: string;
+};
+class App extends Component<never, State> {
+
+    state: State = {
+        colorClass: ""
+    }
+    render() {
+        return (
+            <div>
+                <>
+                    <div className={`filling-canva ${this.state.colorClass}`}>
+                    </div>
+                    <Square
+                        setColorClass={(colorClass) =>
+                            this.setState({ colorClass })
+                        }
+                    />
+                </>
+            </div>
+        );
+    }
 }
 
 export default App

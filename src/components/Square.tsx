@@ -1,25 +1,30 @@
 
 type Props = {
-    setColorClass: React.Dispatch<React.SetStateAction<string>>;
+    setColorClass: (colorClass: string) => void;
 };
-export function Square({setColorClass}:Props) {
 
-    const colors = ["red", "blue", "green", "yellow"];
+import {Component} from 'react';
 
-    return (
-        <div className="canva">
-            <div className="square-container">
-                {colors.map((color) => (
-                    <button
-                        key={color}
-                        type="button"
-                        name={color}
-                        className={`${color}-button`}
-                        onClick={() => setColorClass(`${color}-button`)}
-                    />
-                ))}
+export default class Square extends Component<Props, never> {
+
+    colors = ["red", "blue", "green", "yellow"];
+
+    render() {
+        return (
+            <div className="canva">
+                <div className="square-container">
+                    {this.colors.map((color) => (
+                        <button
+                            key={color}
+                            type="button"
+                            name={color}
+                            className={`${color}-button`}
+                            onClick={() => this.props.setColorClass(`${color}-button`)}
+                        />
+                    ))}
+                </div>
+
             </div>
-
-        </div>
-    );
+        );
+    }
 }
